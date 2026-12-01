@@ -1,0 +1,34 @@
+TURBO RUSH — ONLINE (BETA)
+
+O QUE O JOGADOR VÊ
+1. Abre o jogo e toca em ONLINE.
+2. Toca em CRIAR SALA.
+3. Compartilha o código de 6 caracteres.
+4. Os amigos abrem o mesmo jogo, digitam o código e entram.
+5. Cada um escolhe o carro na GARAGEM. O anfitrião escolhe a pista e toca em INICIAR CORRIDA.
+
+Não existe campo para colar endereço de servidor dentro do jogo. Quando o jogo estiver publicado em um endereço HTTPS, ele usa automaticamente esse mesmo endereço para a conexão online.
+
+IMPORTANTE — PUBLICAÇÃO ÚNICA NECESSÁRIA
+Para jogadores de casas diferentes se conectarem pela internet, o servidor precisa estar publicado em algum serviço de hospedagem. Isso é uma configuração feita uma vez pelo responsável pelo jogo; depois, os jogadores só usam Criar sala / Entrar na sala. Este pacote ainda NÃO está hospedado e não contém uma URL pública pronta. Não invente nem use um endereço aleatório.
+
+ARQUIVOS
+- index.html: jogo atualizado com menu online simplificado.
+- index-original.html: cópia do HTML extraído do jogo original.
+- server/server.js: servidor Node.js + Socket.IO.
+- server/package.json: dependências e comando de inicialização.
+
+BETA E LIMITAÇÕES
+- Salas privadas com código aleatório de 6 caracteres.
+- Até 7 jogadores por sala.
+- O anfitrião escolhe a pista e inicia a corrida.
+- Cada participante escolhe um carro desbloqueado.
+- Posição, direção, velocidade, nitro, drift e alguns estados dos carros são enviados em tempo real.
+- Ainda não é uma simulação multiplayer completa: colisões, coleta/impacto de itens, classificação, recompensas e fim de corrida não são totalmente sincronizados pelo servidor.
+- A sintaxe do servidor e do JavaScript foi verificada, mas não foi possível executar um teste real de rede neste ambiente.
+
+HOSPEDAGEM
+O servidor usa Node.js, Express e Socket.IO. Ele precisa ser publicado como serviço web com suporte a WebSocket. No Render, o serviço pode dormir quando fica sem tráfego no plano gratuito, e as salas em memória são perdidas quando o processo reinicia/suspende. Portanto, é uma opção para testes, não uma garantia de serviço permanente.
+
+APK ANDROID
+O APK enviado anteriormente não foi recompilado. Para ter essa tela no aplicativo, é necessário gerar um APK novo com este index.html ou configurar o WebView para abrir a versão HTTPS hospedada. O WebView precisa permitir internet e conexões HTTPS/WebSocket.
